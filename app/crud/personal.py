@@ -1,4 +1,4 @@
-from models.personal import Personal
+from app.models.personal import Personal
 
 # ✅ Crear
 def crear(db, data):

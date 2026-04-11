@@ -1,10 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from db.db import get_db
-import crud.formacion as crud
-import schemas.formacion as schemas
+from app.db.database import get_db
+import app.crud.formacion as crud
+import app.schemas.formacion as schemas
 
-router = APIRouter(prefix="/formacion", tags=["Formacion"])
+router = APIRouter()
 
 @router.post("/")
 def crear(data: schemas.FormacionCreate, db: Session = Depends(get_db)):

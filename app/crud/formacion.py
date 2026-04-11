@@ -1,6 +1,4 @@
-from models.formacion import Formacion
-
-# ✅ Crear
+from app.models.formacion import Formacion
 def crear(db, data):
     nuevo = Formacion(**data.dict())
     db.add(nuevo)
