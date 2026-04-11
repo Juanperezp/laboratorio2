@@ -1,7 +1,15 @@
 from fastapi import FastAPI
-from api import personal, formacion
+from app.db.database import engine, Base
+from app.api import personal, formacion
 
-app = FastAPI(title="API Evaluación 2")
+Base.metadata.create_all(bind=engine)
 
-app.include_router(personal.router)
-app.include_router(formacion.router)
+app = FastAPI(title="Sistema de Laboratorios", version="1.0.0")
+
+app.include_router(personal.router, prefix="/personal", tags=["Personal"])
+app.include_router(formacion.router, prefix="/formacion", tags=["Formacion"])
+
+@app.get("/")
+def root():
+    return {"mensaje": "Servicio web de laboratorios funcionando"}
+
